@@ -1,0 +1,215 @@
+/* Google Fonts removed – using system font stacks to avoid network dependency */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sf-pro: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
+  --font-abhaya: Georgia, 'Times New Roman', serif;
+  --font-lora: Georgia, 'Times New Roman', serif;
+  --font-cormorant: 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --font-dm-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-jakarta: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-inter: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-roboto: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-outfit: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-arimo: Arial, 'Helvetica Neue', sans-serif;
+  --font-tinos: Georgia, 'Times New Roman', serif;
+  --font-fahkwang: Georgia, serif;
+  --font-manrope: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-poppins: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-playfair: 'Palatino Linotype', Palatino, Georgia, serif;
+  --font-geist: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sf-pro);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  -moz-osx-font-smoothing: grayscale;
+  border: none;
+}
+
+html, body {
+  border-top: none;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/* Responsive container utilities */
+@layer utilities {
+  .container-responsive {
+    width: 100%;
+    max-width: 120rem; /* 1920px */
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: clamp(1rem, 2.604vw, 3.125rem);
+    padding-right: clamp(1rem, 2.604vw, 3.125rem);
+  }
+
+  /* Fluid spacing utilities */
+  .spacing-sm {
+    padding: clamp(0.5rem, 1.042vw, 1.25rem);
+  }
+
+  .spacing-md {
+    padding: clamp(1rem, 2.083vw, 2.5rem);
+  }
+
+  .spacing-lg {
+    padding: clamp(2rem, 4.167vw, 5rem);
+  }
+
+  /* Text gradient utility */
+  .text-gradient {
+    background: linear-gradient(90deg, #FFFFFF 0%, #999999 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+}
+
+/* Recessed panel – subtle sunken surface behind cards */
+.panel-recessed {
+  background: linear-gradient(180deg, #E6EAF0 0%, #DDE2EA 100%) !important;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.05),
+              inset 0 0 40px rgba(0, 0, 0, 0.02);
+}
+
+/* Elevated card – floats above recessed surface */
+.card-elevated {
+  background: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04),
+              0 3px 10px rgba(0, 0, 0, 0.06),
+              0 8px 24px rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.3s ease;
+}
+
+.card-elevated:hover {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04),
+              0 6px 16px rgba(0, 0, 0, 0.08),
+              0 12px 32px rgba(0, 0, 0, 0.06);
+}
+
+/* Scrollbar – hidden on mobile, subtle on desktop hover */
+* {
+  scrollbar-width: none; /* Firefox – always hidden */
+}
+
+::-webkit-scrollbar {
+  width: 0px;
+  height: 0px;
+  display: none; /* Chrome/Safari – always hidden */
+}
+
+/* Sidebar scroll - always hidden */
+.sidebar-scroll {
+  scrollbar-width: none !important;
+}
+
+.sidebar-scroll::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+}
+
+/* On desktop (hover-capable devices), show a thin scrollbar on hover */
+@media (hover: hover) and (pointer: fine) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+
+  *:hover {
+    scrollbar-color: rgba(255, 209, 112, 0.6) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    display: block;
+    width: 4px;
+    height: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 999px;
+  }
+
+  *:hover::-webkit-scrollbar-thumb {
+    background: rgba(255, 209, 112, 0.6);
+  }
+
+  /* Keep sidebar scrollbar hidden even on desktop */
+  .sidebar-scroll {
+    scrollbar-width: none !important;
+  }
+
+  .sidebar-scroll::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+  }
+}
+
+/* Glittering border animation for badges */
+@keyframes shimmer-border {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Toast slide-in animation */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.shimmer-border {
+  position: relative;
+  z-index: 0;
+}
+
+.shimmer-border::before {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(255, 255, 255, 0.4) 20%,
+    rgba(212, 175, 55, 0.6) 40%,
+    rgba(255, 255, 255, 0.4) 60%,
+    rgba(212, 175, 55, 0.3) 80%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer-border 3s linear infinite;
+  z-index: -1;
+}
